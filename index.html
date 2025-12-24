@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Willy Consultancy - Visa Order Tracking</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0a7334;
+  --secondary:#004aad;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --success:#16a34a;
+}
+*{box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{margin:0;background:var(--bg);color:var(--text);}
+header{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;padding:26px 16px;text-align:center;}
+header h1{margin:0;font-size:22px;font-weight:700;}
+header p{margin-top:6px;font-size:13px;opacity:.9;}
+.container{max-width:420px;margin:22px auto;padding:16px;}
+.card{background:var(--card);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.08);padding:20px;margin-bottom:16px;animation:slide .4s ease;}
+@keyframes slide{from{opacity:0;transform:translateY(10px);}to{opacity:1;}}
+label{font-size:13px;font-weight:600;margin-bottom:6px;display:block;}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);font-size:15px;outline:none;}
+input:focus{border-color:var(--secondary);}
+button{width:100%;padding:15px;margin-top:16px;border:none;border-radius:14px;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--primary),var(--secondary));cursor:pointer;}
+button:active{transform:scale(.98);}
+.loading{text-align:center;font-size:13px;color:var(--muted);display:none;}
+.result{display:none;}
+.status{padding:14px;border-radius:12px;font-size:15px;font-weight:700;text-align:center;background:#ecfdf5;color:var(--success);}
+.info{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.6;}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:999;}
+.popup-box{background:#fff;border-radius:18px;padding:22px;width:90%;max-width:360px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.2);animation:pop .4s ease;}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.popup-box h3{margin:0;color:var(--primary);}
+.popup-box p{font-size:13px;color:var(--muted);margin-top:8px;}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px;}
+</style>
+</head>
+<body>
+<header>
+<h1>Visa Order Tracking</h1>
+<p>Willy Consultancy – Secure Client Portal</p>
+</header>
+<div class="container">
+<div class="card">
+<label>Visa Order Number</label>
+<input type="text" id="order" placeholder="e.g. WTA-0000000000">
+<label style="margin-top:12px">Phone Number</label>
+<input type="text" id="verify" placeholder="e.g. 0912345678">
+<button onclick="trackOrder()">Track Application</button>
+<div class="loading" id="loading">Checking your application status…</div>
+</div>
+<div class="card result" id="result">
+<div class="status" id="status">Registered – Under Processing</div>
+<div class="info" id="details"></div>
+</div>
+<div class="popup" id="popup">
+<div class="popup-box">
+<h3>✔ Client Verified</h3>
+<p>Your information has been successfully verified in our secure system.</p>
+<p style="font-size:12px">Please wait while we load your application status.</p>
+</div>
+</div>
+<footer>
+© 2025 Willy Consultancy. Secure Client Tracking System.
+</footer>
+</div>
+<script>
+const registeredClients = {
+  "WTA-2631558892509":"0931999546"
+};
+function trackOrder(){
+  const order = document.getElementById('order').value.trim();
+  const verify = document.getElementById('verify').value.trim();
+  if(!order || !verify){alert('Please enter all required information');return;}
+  if(!registeredClients[order] || registeredClients[order] !== verify){
+    alert('Access denied. This tracking system is available only for registered clients of Willy Consultancy.');
+    return;
+  }
+  document.getElementById('popup').style.display='flex';
+  document.getElementById('loading').style.display='block';
+  document.getElementById('result').style.display='none';
+  setTimeout(()=>{
+    document.getElementById('popup').style.display='none';
+    document.getElementById('loading').style.display='none';
+    document.getElementById('result').style.display='block';
+    document.getElementById('status').innerText='Registered – Under Processing';
+    document.getElementById('details').innerHTML=`<b>Client Status:</b> Verified & Registered<br><b>Process:</b> Active with Willy Consultancy<br><b>Next Step:</b> Document verification & submission<br><b>Last Update:</b> ${new Date().toDateString()}`;
+  },2200);
+}
+</script>
+</body>
+</html>
